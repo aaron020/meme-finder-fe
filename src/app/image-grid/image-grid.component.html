@@ -1,0 +1,19 @@
+@if (loading()) {
+  <div class="gallery">
+    @for (item of [1,2,3,4,5,6,7,8]; track $index) {
+      <div class="gallery-img skeleton"></div>
+    }
+  </div>
+} @else if (results().length === 0) {
+  <div class="empty-state">
+    <div class="empty-icon">😕</div>
+    <h2>No memes found</h2>
+    <p>Try searching for something else...</p>
+  </div>
+} @else {
+    <div class="gallery">
+    @for (img of results(); track $index) {
+        <app-meme-image [src]="img.file_path"></app-meme-image>
+    }
+    </div>
+}

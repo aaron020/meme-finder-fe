@@ -1,0 +1,11 @@
+<div class="image-container" (click)="toggleActions()">
+  <img class="gallery-img" [src]="src" alt="Meme" />
+
+  @if (showActions) {
+    <div class="overlay">
+      <button (click)="saveImage(); $event.stopPropagation()">
+        Save
+      </button>
+    </div>
+  }
+</div>
